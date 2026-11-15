@@ -1,4 +1,4 @@
-# updatedAt: 2026-11-13
+# updatedAt: 2026-11-16
 
 baiyangzhijian
 ASTAR_SHIELD
@@ -244,7 +244,11 @@ JAM
 Team BeruG
 INTSIG
 QS Labs
+Clara
 INTSIG001
 reopenai
 Insight-IT GmbH
 Junhyun Park
+Speech Shield
+DuileDuide
+sonomsl
