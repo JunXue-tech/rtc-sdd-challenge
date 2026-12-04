@@ -809,6 +809,7 @@
       font-weight: 900;
     }
     .leaderboard-update-note {
+      text-align: left;
       margin: -4px 0 14px;
       color: var(--muted);
       font-size: 14px;
@@ -897,6 +898,26 @@
       line-height: 1.35;
       text-align: left;
       white-space: nowrap;
+    }
+    .final-rankings-table { min-width: 0; table-layout: fixed; font-size: 14px; border: 1px solid rgba(100, 115, 134, .12); }
+    .final-rankings-table th,
+    .final-rankings-table td { padding: 8px 12px; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
+    .final-rankings-table thead th { border-bottom: 1px solid rgba(100, 115, 134, .12); }
+    .final-rankings-table tbody tr + tr td { border-top: 1px solid rgba(100, 115, 134, .12); }
+    .final-rankings-table th:first-child { width: 64px; text-align: center; }
+    .final-rankings-table th:nth-child(2) { width: 42%; }
+    .final-rankings-table .ranking-position { text-align: center; }
+    .rank-medal { display: block; width: 34px; height: 34px; margin: 0 auto; }
+    .final-rankings-table .ranking-team { color: inherit; font-weight: 700; }
+    .ranking-account { display: inline-block; margin-left: 8px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 700px) {
+      .final-rankings-table { font-size: 13px; }
+      .final-rankings-table th,
+      .final-rankings-table td { padding: 7px 8px; }
+      .final-rankings-table th:first-child { width: 52px; white-space: nowrap; }
+      .final-rankings-table th:nth-child(2) { width: 44%; }
+      .rank-medal { width: 30px; height: 30px; }
+      .ranking-account { margin-left: 6px; font-size: 11px; }
     }
     .leaderboard-table thead th {
       color: var(--blue);
@@ -1472,13 +1493,7 @@
           <div class="timeline-row"><div class="date">September 01, 2026</div><div>Progress evaluation stage begins; progress evaluation data released.</div></div>
           <div class="timeline-row"><div class="date">November 09, 2026</div><div>Final evaluation stage begins; final evaluation data released.</div></div>
           <div class="timeline-row"><div class="date">November 16, 2026</div><div>Final submission deadline.</div></div>
-          <div class="timeline-row">
-            <div class="date"><s>November 23, 2026</s></div>
-            <div>
-              <s>Challenge results and final ranking announced.</s>
-              <p class="timeline-note"><em>We are reviewing the top five teams' systems and will announce the final rankings based on our reproduced scores once the review is complete.</em></p>
-            </div>
-          </div>
+          <div class="timeline-row"><div class="date">December 04, 2026</div><div>Challenge results and final rankings announced. <a href="#leaderboard/final-rankings">View the final rankings.</a></div></div>
           <div class="timeline-row"><div class="date">January 07, 2027</div><div>Two-page paper submission deadline for invited teams.</div></div>
           <div class="timeline-row"><div class="date">January 21, 2027</div><div>Two-page paper acceptance notification.</div></div>
           <div class="timeline-row"><div class="date">January 28, 2027</div><div>Camera-ready two-page paper submission deadline.</div></div>
@@ -1508,61 +1523,371 @@
       </div>
       <section class="section wide">
         <div class="leaderboard-stack">
-          <div class="leaderboard-table-block" id="registered-teams">
+          <div class="leaderboard-table-block" id="final-rankings">
+            <h2 class="leaderboard-table-title">Final Rankings</h2>
+            <p class="leaderboard-update-note">The top five teams are confirmed following technical review and reproduction. Remaining entries follow the <a href="https://www.codabench.org/competitions/17381/" target="_blank" rel="noreferrer">CodaBench Final Evaluation Phase leaderboard</a>.</p>
+            <div class="leaderboard-table-wrap">
+              <table class="leaderboard-table final-rankings-table" aria-label="RTC-SDD final rankings">
+                <thead>
+                  <tr>
+                    <th scope="col">Rank</th>
+                    <th scope="col">Team</th>
+                    <th scope="col">Organization</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="top-five-row">
+                    <td class="ranking-position"><img class="rank-medal" src="images/rank-medals/1.svg" width="48" height="48" alt="1st place"></td>
+                    <td><span class="ranking-team">INTSIG</span><span class="ranking-account">(thunderstorm)</span></td>
+                    <td>INTSIG Information Co., Ltd.</td>
+                  </tr>
+                  <tr class="top-five-row">
+                    <td class="ranking-position"><img class="rank-medal" src="images/rank-medals/2.svg" width="48" height="48" alt="2nd place"></td>
+                    <td><span class="ranking-team">HIT VIRLAB</span><span class="ranking-account">(hit_xiaolun)</span></td>
+                    <td>Harbin Institute of Technology</td>
+                  </tr>
+                  <tr class="top-five-row">
+                    <td class="ranking-position"><img class="rank-medal" src="images/rank-medals/3.svg" width="48" height="48" alt="3rd place"></td>
+                    <td><span class="ranking-team">anti spoofing 2026</span><span class="ranking-account">(pengjy)</span></td>
+                    <td>Brno University of Technology</td>
+                  </tr>
+                  <tr class="top-five-row">
+                    <td class="ranking-position"><img class="rank-medal" src="images/rank-medals/4.svg" width="48" height="48" alt="4th place"></td>
+                    <td><span class="ranking-team">baiyangzhijian</span><span class="ranking-account">(spring_noodle)</span></td>
+                    <td>Communication University of China</td>
+                  </tr>
+                  <tr class="top-five-row">
+                    <td class="ranking-position"><img class="rank-medal" src="images/rank-medals/5.svg" width="48" height="48" alt="5th place"></td>
+                    <td><span class="ranking-team">Amadeus</span><span class="ranking-account">(temmiepratt)</span></td>
+                    <td>Communication University of China</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">6</td>
+                    <td><span class="ranking-team">AppleCanDo</span><span class="ranking-account">(banana9)</span></td>
+                    <td>Independent</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">7</td>
+                    <td><span class="ranking-team">PerceptAI</span><span class="ranking-account">(hewenhjh)</span></td>
+                    <td>Chongqing Ant Consumer Finance Co., Ltd.</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">8</td>
+                    <td><span class="ranking-team">FNUU</span><span class="ranking-account">(zjh2000)</span></td>
+                    <td>Fujian Normal University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">9</td>
+                    <td><span class="ranking-team">Zyear_team</span><span class="ranking-account">(zyear)</span></td>
+                    <td>INTSIG Information Co., Ltd.</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">10</td>
+                    <td><span class="ranking-team">linlin234</span><span class="ranking-account">(linlin98)</span></td>
+                    <td>University of Ostrava</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">11</td>
+                    <td><span class="ranking-team">Ironman</span><span class="ranking-account">(DeepSeek)</span></td>
+                    <td>Independent</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">12</td>
+                    <td><span class="ranking-team">SPYxFAMILY</span><span class="ranking-account">(spy_family)</span></td>
+                    <td>Independent</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">13</td>
+                    <td><span class="ranking-team">MOSIS-Lab</span><span class="ranking-account">(MoSIS)</span></td>
+                    <td>University of Georgia</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">14</td>
+                    <td><span class="ranking-team">CangYuan</span><span class="ranking-account">(CangYuan)</span></td>
+                    <td>East China Normal University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">15</td>
+                    <td><span class="ranking-team">Common Tech.</span><span class="ranking-account">(Touhou Project)</span></td>
+                    <td>Independent</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">16</td>
+                    <td><span class="ranking-team">knight</span><span class="ranking-account">(lacong)</span></td>
+                    <td>Tsinghua University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">17</td>
+                    <td><span class="ranking-team">TemmieX</span><span class="ranking-account">(Kanon)</span></td>
+                    <td>Independent</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">18</td>
+                    <td><span class="ranking-team">baiyang</span><span class="ranking-account">(Neko)</span></td>
+                    <td>Communication University of China</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">19</td>
+                    <td><span class="ranking-team">TheSift</span><span class="ranking-account">(BLG)</span></td>
+                    <td>Independent</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">20</td>
+                    <td><span class="ranking-team">Fake Off</span><span class="ranking-account">(fakeoff)</span></td>
+                    <td>Beijing Fosafer Information Technology Co., Ltd.</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">21</td>
+                    <td><span class="ranking-team">TGstar</span><span class="ranking-account">(tgstar)</span></td>
+                    <td>Tiangong University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">22</td>
+                    <td><span class="ranking-team">Insight-IT GmbH</span><span class="ranking-account">(Insight-IT GmbH)</span></td>
+                    <td>Insight-IT GmbH</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">23</td>
+                    <td><span class="ranking-team">Kryoniq</span><span class="ranking-account">(Kryoniq)</span></td>
+                    <td>Amity University Uttar Pradesh; Independent</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">24</td>
+                    <td><span class="ranking-team">CAU_KU</span><span class="ranking-account">(dlmath_vision)</span></td>
+                    <td>Korea University; Chung-Ang University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">25</td>
+                    <td><span class="ranking-team">Maybe</span><span class="ranking-account">(beautifulboy)</span></td>
+                    <td>Shenzhen University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">26</td>
+                    <td><span class="ranking-team">Overtone</span><span class="ranking-account">(lixt511)</span></td>
+                    <td>Qilu University of Technology (Shandong Academy of Sciences); Harbin Institute of Technology, Shenzhen</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">27</td>
+                    <td><span class="ranking-team">duolingo</span><span class="ranking-account">(duolingo)</span></td>
+                    <td>Nanyang Technological University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">28</td>
+                    <td><span class="ranking-team">THREETO</span><span class="ranking-account">(doublel)</span></td>
+                    <td>Sun Yat-sen University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">29</td>
+                    <td><span class="ranking-team">Lumen</span><span class="ranking-account">(fabio26)</span></td>
+                    <td>Sun Yat-sen University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">30</td>
+                    <td><span class="ranking-team">BIT-AntiSpoof</span><span class="ranking-account">(Jollies)</span></td>
+                    <td>Beijing Institute of Technology</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">31</td>
+                    <td><span class="ranking-team">KETI-MMRC</span><span class="ranking-account">(mmrc)</span></td>
+                    <td>Korea Electronics Technology Institute (KETI)</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">32</td>
+                    <td><span class="ranking-team">AISRC</span><span class="ranking-account">(aisrccnsl)</span></td>
+                    <td>Soongsil University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">33</td>
+                    <td><span class="ranking-team">CCNT</span><span class="ranking-account">(yonglai_lu)</span></td>
+                    <td>Zhejiang University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">34</td>
+                    <td><span class="ranking-team">MortacciTAU</span><span class="ranking-account">(michael_neri)</span></td>
+                    <td>Tampere University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">35</td>
+                    <td><span class="ranking-team">Daemon</span><span class="ranking-account">(daemon)</span></td>
+                    <td>Sports Health and Collaborative Intelligence Research Center</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">36</td>
+                    <td><span class="ranking-team">ShallowReal</span><span class="ranking-account">(hanmin)</span></td>
+                    <td>Nanchang University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">37</td>
+                    <td><span class="ranking-team">Ghostbusters</span><span class="ranking-account">(davidcombei)</span></td>
+                    <td>Technical University of Cluj-Napoca; National University of Science and Technology POLITEHNICA Bucharest; Bitdefender</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">38</td>
+                    <td><span class="ranking-team">yiwise</span><span class="ranking-account">(AaronLi)</span></td>
+                    <td>Yiwise</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">39</td>
+                    <td><span class="ranking-team">Amadeus</span><span class="ranking-account">(Dante)</span></td>
+                    <td>South China University of Technology</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">40</td>
+                    <td><span class="ranking-team">RSI-SAIL</span><span class="ranking-account">(dkorzh10)</span></td>
+                    <td>AXXX; Moscow Technical University of Communications and Informatics (MTUCI)</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">41</td>
+                    <td><span class="ranking-team">AudioShield</span><span class="ranking-account">(gyhang)</span></td>
+                    <td>People&#x27;s Public Security University of China</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">42</td>
+                    <td><span class="ranking-team">WHU_Huang_12</span><span class="ranking-account">(zxd2297)</span></td>
+                    <td>Wuhan University; King&#x27;s College London</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">43</td>
+                    <td><span class="ranking-team">Metacrowd</span><span class="ranking-account">(kwpark)</span></td>
+                    <td>Metacrowd Corp.</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">44</td>
+                    <td><span class="ranking-team">sklois</span><span class="ranking-account">(iie_nyp)</span></td>
+                    <td>Institute of Information Engineering, Chinese Academy of Sciences</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">45</td>
+                    <td><span class="ranking-team">ASTAR_SHIELD</span><span class="ranking-account">(pan_zihan)</span></td>
+                    <td>Institute of Advanced Intelligence and Computing (IAIC), A*STAR</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">46</td>
+                    <td><span class="ranking-team">AKCIT-Deepfake</span><span class="ranking-account">(alexandreacff)</span></td>
+                    <td>Federal University of Goiás (UFG)</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">47</td>
+                    <td><span class="ranking-team">Gradiant</span><span class="ranking-account">(dpaniagua)</span></td>
+                    <td>Gradiant</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">48</td>
+                    <td><span class="ranking-team">zolozgo</span><span class="ranking-account">(zhanyi)</span></td>
+                    <td>Ant Digital Technologies</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">49</td>
+                    <td><span class="ranking-team">Credence</span><span class="ranking-account">(nikhil_k)</span></td>
+                    <td>Meeami Technologies</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">50</td>
+                    <td><span class="ranking-team">RTC_Guard</span><span class="ranking-account">(haohanshi)</span></td>
+                    <td>Henan University; Loughborough University; University of Macau; University of Exeter; University of Essex</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">51</td>
+                    <td><span class="ranking-team">mozhu</span><span class="ranking-account">(mozhu_jr)</span></td>
+                    <td>National University of Singapore</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">52</td>
+                    <td><span class="ranking-team">DHU_szm</span><span class="ranking-account">(DHU_szm)</span></td>
+                    <td>Donghua University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">53</td>
+                    <td><span class="ranking-team">gugugaga analyst</span><span class="ranking-account">(ancopina)</span></td>
+                    <td>Independent</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">54</td>
+                    <td><span class="ranking-team">asvp.scut</span><span class="ranking-account">(yupengzhang)</span></td>
+                    <td>South China University of Technology</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">55</td>
+                    <td><span class="ranking-team">Dream</span><span class="ranking-account">(2200970780)</span></td>
+                    <td>Huai&#x27;an University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">56</td>
+                    <td><span class="ranking-team">mcci-l</span><span class="ranking-account">(mcci_lw)</span></td>
+                    <td>Guangxi University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">57</td>
+                    <td><span class="ranking-team">cuit_77777</span><span class="ranking-account">(sunshine77777)</span></td>
+                    <td>Chengdu University of Information Technology</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">58</td>
+                    <td><span class="ranking-team">NeuralNet</span><span class="ranking-account">(sajjad006)</span></td>
+                    <td>Jadavpur University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">59</td>
+                    <td><span class="ranking-team">ZLY-Audio</span><span class="ranking-account">(speech_nwnu)</span></td>
+                    <td>Northwest Normal University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">60</td>
+                    <td><span class="ranking-team">ox-team</span><span class="ranking-account">(locan11)</span></td>
+                    <td>Beijing Jiaotong University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">61</td>
+                    <td><span class="ranking-team">Team BeruG</span><span class="ranking-account">(ssweker)</span></td>
+                    <td>Odisha University of Technology and Research</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">62</td>
+                    <td><span class="ranking-team">ynly2026</span><span class="ranking-account">(ynly123)</span></td>
+                    <td>Shandong University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">63</td>
+                    <td><span class="ranking-team">NBU_CKC</span><span class="ranking-account">(nblly)</span></td>
+                    <td>Ningbo University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">64</td>
+                    <td><span class="ranking-team">Longyuan AI</span><span class="ranking-account">(voicecode)</span></td>
+                    <td>Nanjing Longyuan Information Technology Co., Ltd.</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">65</td>
+                    <td><span class="ranking-team">Eddie at MetaCircle</span><span class="ranking-account">(eddie123)</span></td>
+                    <td>MetaCircle; Tsinghua University; Peking University; Shanghai Qizhi Institute</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">66</td>
+                    <td><span class="ranking-team">EchoVerify</span><span class="ranking-account">(lishuyuuu)</span></td>
+                    <td>Xi&#x27;an Jiaotong-Liverpool University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">67</td>
+                    <td><span class="ranking-team">KaiAudio</span><span class="ranking-account">(kaiiakwang)</span></td>
+                    <td>Donghua University</td>
+                  </tr>
+                  <tr>
+                    <td class="ranking-position">68</td>
+                    <td><span class="ranking-team">WhateverYouSay</span><span class="ranking-account">(whateveryousay)</span></td>
+                    <td>The Chinese University of Hong Kong</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="leaderboard-table-block" id="registered-teams" hidden>
             <h2 class="leaderboard-table-title">Registered Teams</h2>
             <p class="registered-team-summary" id="registeredTeamSummary">0 teams registered · Last updated: unknown</p>
             <div class="registered-team-panel">
               <div class="registered-team-list" id="registeredTeamList" role="region" aria-label="Registered teams" tabindex="0">
                 <span class="team-chip empty">Loading teams...</span>
               </div>
-            </div>
-          </div>
-
-          <div class="leaderboard-table-block">
-            <h2 class="leaderboard-table-title">Progress Evaluation Stage</h2>
-            <p class="leaderboard-update-note">Updated after the progress evaluation stage closes.</p>
-            <div class="leaderboard-table-wrap">
-              <table class="leaderboard-table" aria-label="RTC-SDD progress-stage leaderboard">
-                <thead>
-                  <tr>
-                    <th scope="col">Rank</th>
-                    <th scope="col">Team</th>
-                    <th scope="col">Organization</th>
-                    <th scope="col">Clean Macro-F1</th>
-                    <th scope="col">Noisy Macro-F1</th>
-                    <th scope="col">Final Macro-F1</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="placeholder-row">
-                    <td colspan="6">Not available yet</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="leaderboard-table-block">
-            <h2 class="leaderboard-table-title">Final Evaluation Stage</h2>
-            <p class="leaderboard-update-note">Updated after the final evaluation stage closes.</p>
-            <div class="leaderboard-table-wrap">
-              <table class="leaderboard-table" aria-label="RTC-SDD evaluation-stage leaderboard">
-                <thead>
-                  <tr>
-                    <th scope="col">Rank</th>
-                    <th scope="col">Team</th>
-                    <th scope="col">Organization</th>
-                    <th scope="col">Clean Macro-F1</th>
-                    <th scope="col">Noisy Macro-F1</th>
-                    <th scope="col">Final Macro-F1</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="placeholder-row">
-                    <td colspan="6">Not available yet</td>
-                  </tr>
-                </tbody>
-              </table>
             </div>
           </div>
         </div>
@@ -2104,7 +2429,7 @@
       { route: 'home', anchor: 'dates', title: 'Important Dates' },
       { route: 'home', anchor: 'contact', title: 'Contact Us' },
       { route: 'leaderboard', anchor: '', title: 'Leaderboard'},
-      { route: 'leaderboard', anchor: 'registered-teams', title: 'Registered Teams'},
+      { route: 'leaderboard', anchor: 'final-rankings', title: 'Final Rankings'},
       { route: 'challenge', anchor: '', title: 'RTC-SDD Challenge'},
       { route: 'challenge', anchor: 'overview', title: 'RTC-SDD Dataset'},
       { route: 'challenge', anchor: 'evaluation-metrics', title: 'Evaluation Metrics'},
